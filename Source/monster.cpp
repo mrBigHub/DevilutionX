@@ -101,6 +101,7 @@
 #include "utils/static_vector.hpp"
 #include "utils/status_macros.hpp"
 #include "utils/str_cat.hpp"
+#include "diablo_msg.hpp"
 
 #ifdef _DEBUG
 #include "debug.h"
@@ -2029,8 +2030,9 @@ void AiRangedAvoidance(Monster &monster)
 	const int lessmissiles = (monster.ai == MonsterAIID::Acid) ? 1 : 0;
 	const int dam = (monster.ai == MonsterAIID::Diablo || monster.type().type == MT_STORMCLAW) ? 40 : 0;
 	MissileID missileType = GetMissileType(monster); // update here
-if (monster.type().type == MT_STORMCLAW)
+if (monster.type().type == MT_STORMCLAW){
 	missileType = MissileID::Apoc4eControl;
+	}
 	int v = GenerateRnd(10000);
 	const unsigned distanceToEnemy = monster.distanceToEnemy();
 	if (distanceToEnemy >= 2 && monster.activeForTicks == UINT8_MAX && dTransVal[monster.position.tile.x][monster.position.tile.y] == dTransVal[monster.enemyPosition.x][monster.enemyPosition.y]) {

@@ -67,6 +67,7 @@
 #include "monster.h"
 #include "utils/is_of.hpp"
 #include "utils/str_cat.hpp"
+#include "diablo_msg.hpp"
 
 namespace devilution {
 
