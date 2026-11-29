@@ -2446,7 +2446,8 @@ void AddGolem(Missile &missile, AddMissileParameter &parameter)
 
 	// Is Golem alive?
 	if (golem != nullptr) {
-		InitDiabloMsg("G-A kill existing");
+		InitDiabloMsg("G-A hp " + std::to_string(golem->hitPoints) + " mode " + std::to_string(static_cast<int>(golem->mode)));
+		InitDiabloMsg("G-A id " + std::to_string(golem->getId()) + " x " + std::to_string(golem->position.tile.x) + " y " + std::to_string(golem->position.tile.y));
 		KillGolem(*golem);
 		return;
 	}
