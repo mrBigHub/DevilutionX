@@ -66,6 +66,7 @@
 #include "panels/info_box.hpp"
 #include "panels/ui_panels.hpp"
 #include "player.h"
+#include "diablo_msg.hpp"
 #include "qol/stash.h"
 #include "quests.h"
 #include "sound_effect_enums.h"
@@ -4229,7 +4230,20 @@ void PrintItemDur(const Item &item)
 void UseItem(Player &player, item_misc_id mid, SpellID spellID, int spellFrom)
 {
 	std::optional<SpellID> prepareSpellID;
-
+	if (&player == MyPlayer) {
+		int wanted = 0;
+		int room = 0;
+		switch (mid) {
+		case IMISC_ELIXSTR: wanted = 1; room = StatRoom(player, CharacterAttribute::Strength); break;
+		case IMISC_ELIXMAG: wanted = 1; room = StatRoom(player, CharacterAttribute::Magic); break;
+		case IMISC_ELIXDEX: wanted = 1; room = StatRoom(player, CharacterAttribute::Dexterity); break;
+		case IMISC_ELIXVIT: wanted = 1; room = StatRoom(player, CharacterAttribute::Vitality); break;
+		case IMISC_SPECELIX: wanted = 12; room = RemainingTotalStatRoom(player); break;
+		default: break;
+		}
+		if (wanted > 0 && room < wanted)
+			InitDiabloMsg(room == 0 ? "Stats are full" : "Stats nearly full: only part applied");
+}
 	switch (mid) {
 	case IMISC_HEAL:
 		player.RestorePartialLife();

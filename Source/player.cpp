@@ -3320,10 +3320,24 @@ void CheckStats(Player &player)
 	}
 }
 
+constexpr int MaxTotalBaseStats = 460;
+
+int RemainingTotalStatRoom(const Player &player)
+{
+	const int total = player._pBaseStr + player._pBaseMag + player._pBaseDex + player._pBaseVit;
+	return std::max(0, MaxTotalBaseStats - total);
+}
+int StatRoom(const Player &player, CharacterAttribute attribute)
+{
+	const int toCap = player.GetMaximumAttributeValue(attribute) - player.GetBaseAttributeValue(attribute);
+	return std::max(0, std::min(toCap, RemainingTotalStatRoom(player)));
+}
 void ModifyPlrStr(Player &player, int l)
 {
 	l = std::clamp(l, 0 - player._pBaseStr, player.GetMaximumAttributeValue(CharacterAttribute::Strength) - player._pBaseStr);
-
+	if (l > 0)
+		l = std::min(l, RemainingTotalStatRoom(player));
+	
 	player._pStrength += l;
 	player._pBaseStr += l;
 
@@ -3337,7 +3351,9 @@ void ModifyPlrStr(Player &player, int l)
 void ModifyPlrMag(Player &player, int l)
 {
 	l = std::clamp(l, 0 - player._pBaseMag, player.GetMaximumAttributeValue(CharacterAttribute::Magic) - player._pBaseMag);
-
+	if (l > 0)
+		l = std::min(l, RemainingTotalStatRoom(player));
+	
 	player._pMagic += l;
 	player._pBaseMag += l;
 
@@ -3361,7 +3377,9 @@ void ModifyPlrMag(Player &player, int l)
 void ModifyPlrDex(Player &player, int l)
 {
 	l = std::clamp(l, 0 - player._pBaseDex, player.GetMaximumAttributeValue(CharacterAttribute::Dexterity) - player._pBaseDex);
-
+	if (l > 0)
+		l = std::min(l, RemainingTotalStatRoom(player));
+	
 	player._pDexterity += l;
 	player._pBaseDex += l;
 	CalcPlrInv(player, true);
@@ -3374,7 +3392,9 @@ void ModifyPlrDex(Player &player, int l)
 void ModifyPlrVit(Player &player, int l)
 {
 	l = std::clamp(l, 0 - player._pBaseVit, player.GetMaximumAttributeValue(CharacterAttribute::Vitality) - player._pBaseVit);
-
+	if (l > 0)
+		l = std::min(l, RemainingTotalStatRoom(player));
+	
 	player._pVitality += l;
 	player._pBaseVit += l;
 
