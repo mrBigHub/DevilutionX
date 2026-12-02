@@ -157,7 +157,7 @@ void SetMainPanelButtonUp()
 
 int CapStatPointsToAdd(int remainingStatPoints, const Player &player, CharacterAttribute attribute)
 {
-	const int pointsToReachCap = player.GetMaximumAttributeValue(attribute) - player.GetBaseAttributeValue(attribute);
+	const int pointsToReachCap = std::min(player.GetMaximumAttributeValue(attribute) - player.GetBaseAttributeValue(attribute), RemainingTotalStatRoom(player));
 
 	return std::min(remainingStatPoints, pointsToReachCap);
 }
